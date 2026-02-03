@@ -1,0 +1,9 @@
+# Binaries
+bin/
+*.o
+*.out
+
+# Temporary files
+*.swp
+*.tmp
+.DS_Store
