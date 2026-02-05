@@ -67,12 +67,12 @@ typedef struct {
 char* read_file(const char* path) {
 	FILE* file = fopen(path, "r");
 	if (!file) {
-		printf("[%i] ERROR READING FILE '%s'. Maybe check path?\n", NO_FILE, path);	// if the file is not there, throw an error
+		printf("[%i, read_file() of Lexer.c ] ERROR READING FILE '%s'. Maybe check path?\n", NO_FILE, path);	// if the file is not there, throw an error
 		exit(1);
 	}
 	fseek(file, 0L, SEEK_END);
 	size_t file_size = ftell(file);																// calculate the file size
-	printf("\nFILE: '%s'\nSIZE: %liB\n", path, file_size + 1);
+	printf("\n[ read_file() of Lexer.c ]\nFILE: '%s'\nSIZE: %liB\n\n\n", path, file_size + 1);
 	rewind(file);
 
 	char* buffer = (char*)malloc(file_size + 1); 												// allocate memory for the string + room for a null terminator
@@ -118,7 +118,7 @@ tok_type check_keyword(const char* word) {														// note that Keyword is 
 			return keywords[i].type;
 		}
 	}
-	return TOK_NOTHING;																			// if we found nothing, it is not a keyword
+	return TOK_ID;																			// if we found nothing, it is not a keyword
 }
 
 void jz_syntax_error(lexer* l, char *msg) {
@@ -130,10 +130,6 @@ tok get_next_token(lexer* l) {
 	while (l->ch != '\0' && isspace(l->ch)) advance(l);
 	if (l->ch == '\0') return (tok){TOK_EOF, NULL};											// we stop when if hit EOF
 
-	if (l->ch == '#') {																		// if it is a preprocessor...
-		advance(l);
-
-	}
 	if (l->ch == '0' && (peek(l) == 'x' || peek(l) == 'X')) {								// if it has a hexadecimal prefix
 		int start_pos_hex = l->pos;
 
@@ -202,7 +198,7 @@ tok get_next_token(lexer* l) {
 		value[length] = '\0';															// fill the end's extra space with a null terminator
 
 		tok_type type = check_keyword(value);											// we create a new variable to hold the keyword, we put the keyword that check_keyword() returns when we check [value]
-		if (type == TOK_NOTHING) type = TOK_TEXT;										// fallback to identifier
+		if (type == TOK_ID) type = TOK_ID;												// fallback to identifier
 		return (tok){type, value};
 	}
 
@@ -276,6 +272,7 @@ tok get_next_token(lexer* l) {
     		advance(l);																// skip closing '
     		return (tok){TOK_CHAR_LIT, val};
     		}
+    	case '#': advance(l); return(tok){TOK_HASH, NULL};
   		case '%': advance(l); switch(l->ch) {
     	case '=': advance(l); return (tok){TOK_PERCENT_EQUAL, NULL};
     	default: return (tok){TOK_PERCENT, NULL};
@@ -348,10 +345,57 @@ tok get_next_token(lexer* l) {
 			advance(l);
 			return (tok){TOK_STRING_LIT, val};
 		}
+		case ',': advance(l); return (tok){TOK_COMMA, NULL}; 
    		default: 
    			char illegal_char = l->ch;
-   			printf("illegal char '%c' at %i\n", illegal_char, l->pos); 
+   			printf("Illegal char '%c' at %i\n", illegal_char, l->pos); 
    			advance(l); return (tok){TOK_ILLEGAL, NULL};
 		}
 		return (tok){TOK_EOF, NULL};
+}
+
+char* tok_to_text(tok t) {
+    // We switch on the enum type stored inside the tok struct
+    switch (t.type) {
+        case TOK_LPAREN:    return "(";
+        case TOK_RPAREN:    return ")";
+        case TOK_LBRACE:    return "{";
+        case TOK_RBRACE:    return "}";
+        case TOK_SEMICOLON: return ";";
+        case TOK_PLUS:      return "+";
+        case TOK_MINUS:     return "-";
+        case TOK_STAR:      return "*";
+        case TOK_SLASH:     return "/";
+        case TOK_ASSIGN:    return "=";
+        case TOK_BANG:      return "!";
+        case TOK_LESS:      return "<";
+        case TOK_GREATER:   return ">";
+        case TOK_AMP:       return "&";
+        case TOK_PIPE:      return "|";
+        case TOK_HAT:       return "^";
+        case TOK_PERCENT:   return "%";
+        case TOK_HASH:      return "#";
+
+        case TOK_U0:		return "TOK_U0";
+        case TOK_U8:		return "TOK_U8";
+        case TOK_U16:		return "TOK_U16";
+        case TOK_U32:		return "TOK_U32";
+        case TOK_U64:		return "TOK_U64";
+
+        case TOK_I8:		return "TOK_I8";
+        case TOK_I16:		return "TOK_I16";
+        case TOK_I32:		return "TOK_I32";
+        case TOK_I64:		return "TOK_I64";
+        
+        case TOK_RETURN:	return "RETURN";
+        case TOK_ID:		return "TOK_ID";
+        case TOK_FN:		return "TOK_FN";
+        case TOK_INT_LIT: 	return "INT_LIT";
+        case TOK_COMMA:		return "TOK_COMMA";
+        case TOK_EOF:		return "EOF";
+        
+        // For complex tokens or literals, we return UNKNOWN or a placeholder
+        // because they don't map to a single character.
+        default:            return "UNKNOWN"; 
+    }
 }

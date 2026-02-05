@@ -33,7 +33,7 @@ typedef enum {
     TOK_CHAR_LIT,
 
     // Generic
-    TOK_TEXT, // anything that isn't a keyword
+    TOK_ID, // anything that isn't a keyword
     TOK_COMMAND_START,
     TOK_COMMAND_END,
 
@@ -83,7 +83,10 @@ typedef enum {
     TOK_U8, TOK_U16, TOK_U32, TOK_U64,
     TOK_I8, TOK_I16, TOK_I32, TOK_I64,
     TOK_F32, TOK_F64,
-    TOK_BOOL
+    TOK_BOOL,
+
+    // Preprocessor
+    TOK_HASH, TOK_INCLUDE,
 } tok_type;
 
 

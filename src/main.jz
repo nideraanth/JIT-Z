@@ -5,5 +5,10 @@ I64 88;
 // Regular comment
 
 U0 fn Main() {
+	PUSH
+	MOV RAX, 1
+	MOV RBX, 2
+	MOV RCX, 3
+	POP
 	return 0;
 }
