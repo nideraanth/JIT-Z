@@ -10,9 +10,9 @@ CFLAGS = -Wall -Wextra -g
 BIN = bin
 SRC = src
 
-FILES = $(wildcard $(SRC)/*.c)
+MASTER = $(SRC)/Master.c
 TARGET = $(BIN)/JIT-Z_C.o
-FINAL = $(BIN)/JIT-Z_C
+FINAL = $(BIN)/JZC_C
 
 # note: SFH means self-hosting
 NATIVE_FINAL = $(BIN)/self_hosting/JIT_Z_NTV
@@ -20,7 +20,7 @@ SFH_FINAL = $(BIN)/self_hosting/JIT-Z_SFH
 
 $(TARGET): $(FILES)
 	@# The @ symbol here hides the long gcc command
-	@$(CC) $(CFLAGS) $(FILES) -o $(FINAL) > /dev/null
+	@$(CC) $(CFLAGS) $(MASTER) -o $(FINAL) > /dev/null
 	
 	@# This loop prints each file on a new line
 	@$(foreach file, $(FILES), printf "CC %s \\n" $(file);)

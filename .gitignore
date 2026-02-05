@@ -3,6 +3,8 @@ bin/
 *.o
 *.out
 
+.jz
+
 # Temporary files
 *.swp
 *.tmp

@@ -33,7 +33,7 @@ typedef enum {
     TOK_CHAR_LIT,
 
     // Generic
-    TOK_TEXT,
+    TOK_TEXT, // anything that isn't a keyword
     TOK_COMMAND_START,
     TOK_COMMAND_END,
 
@@ -59,7 +59,8 @@ typedef enum {
     TOK_ASSIGN, TOK_EQUAL,
     TOK_BANG, TOK_NOT_EQUAL,
     TOK_LESS, TOK_LESS_EQUAL, TOK_SHL,
-    TOK_GREATER, TOK_GREATER_EQUAL, TOK_SHR,
+    TOK_GREATER, TOK_GREATER_EQUAL, TOK_SHR, TOK_SHR_EQUAL,
+    TOK_SHL_EQUAL,
     TOK_AMP, TOK_AND,
     TOK_PIPE, TOK_OR,
     TOK_HAT,

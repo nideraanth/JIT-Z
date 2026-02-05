@@ -1,0 +1,9 @@
+I64 67;
+I64 88;
+
+/*Block comment*/
+// Regular comment
+
+U0 fn Main() {
+	return 0;
+}
